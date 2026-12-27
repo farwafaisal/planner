@@ -1,0 +1,37 @@
+# TaskScript demo: planning the SCD lab
+let deadline = 2026-12-31;
+
+project "SCD Lab" {
+    add task "Write grammar"  priority high   due 2026-12-27 tags [antlr, design];
+    add task "Build AST"      priority high   due 2026-12-29 tags [antlr];
+    add task "Write tests"    priority medium due 2026-12-30 tags [testing];
+    add task "Submit report"  priority urgent due deadline;
+}
+add task "Buy milk" priority low;
+
+depend "Build AST"     on "Write grammar";
+depend "Write tests"   on "Build AST";
+depend "Submit report" on "Write tests";
+
+print "--- all tasks, by priority ---";
+list sort by priority;
+
+print "--- overdue: " + count(overdue) + " ---";
+list where overdue;
+
+complete "Write grammar";
+update "Buy milk" due 2027-01-02 tags [home];
+
+print "--- blocked ---";
+list where blocked;
+
+complete all where tag has antlr or tag has testing;
+
+if count(done) >= 3 {
+    print "Great, " + count(done) + " tasks done";
+} else {
+    print "Keep going";
+}
+
+print "--- still open, by due date ---";
+list where not done sort by due;

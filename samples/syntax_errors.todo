@@ -1,0 +1,3 @@
+add task "Missing semicolon" priority high
+add task "Bad priority" priority huge;
+list where ;

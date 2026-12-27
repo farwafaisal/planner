@@ -1,0 +1,5 @@
+add task "Design";
+add task "Code";
+depend "Code" on "Design";
+print "trying to finish Code first...";
+complete "Code";
