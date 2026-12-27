@@ -43,6 +43,12 @@ The layout is inspired by a medical dashboard concept by Ron Design.
 
 ![Timeline](docs/screenshots/6_web_timeline.png)
 
+## Deploy on Vercel
+
+Import the repository in Vercel and deploy it with the default settings.
+`vercel.json` serves `taskdsl/ui` as the site, and `api/` holds the two Python
+functions. Anyone with the link can run scripts, within the interpreter's limits.
+
 ## Regenerate the parser (only after editing the grammar; needs Java)
 
 ```

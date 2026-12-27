@@ -1,9 +1,12 @@
 """Tests for the web layer: results, errors and request checks."""
 
 import json
+import runpy
 import threading
 from datetime import date
 from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
+from pathlib import Path
 
 import pytest
 
@@ -60,3 +63,20 @@ def test_bad_requests_are_rejected(port, body, headers, expected):
 def test_only_listed_files_are_served(port):
     assert request(port, "GET", "/")[0] == 200
     assert request(port, "GET", "/../web.py")[0] == 404
+
+
+@pytest.mark.parametrize("name, method, body", [
+    ("demo", "GET", None),
+    ("run", "POST", '{"source": "list;"}'),
+])
+def test_vercel_functions_accept_a_public_host(name, method, body):
+    path = Path(__file__).resolve().parent.parent / "api" / f"{name}.py"
+    server = ThreadingHTTPServer(("127.0.0.1", 0), runpy.run_path(str(path))["handler"])
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        status, _ = request(server.server_address[1], method, f"/api/{name}", body,
+                            {"Host": "planner.vercel.app", "Content-Type": "application/json"})
+        assert status == 200
+    finally:
+        server.shutdown()
+        server.server_close()

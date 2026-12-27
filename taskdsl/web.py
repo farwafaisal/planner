@@ -127,6 +127,17 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class HostedHandler(Handler):
+    """For a public host such as Vercel, whose edge only forwards its own domains.
+
+    The Host check protects a server on your own computer against DNS
+    rebinding; a public site has no local Host name to compare with.
+    """
+
+    def _local_host(self) -> bool:
+        return True
+
+
 def make_server(port: int) -> ThreadingHTTPServer:
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
