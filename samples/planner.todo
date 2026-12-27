@@ -1,0 +1,27 @@
+# A sample plan shown when the web interface opens.
+project "SCD Lab" {
+    add task "Write grammar"   priority high   due 2026-12-22 tags [antlr, design];
+    add task "Build AST"       priority high   due 2026-12-24 tags [antlr];
+    add task "Error messages"  priority medium due 2026-12-27 tags [antlr];
+    add task "Write tests"     priority high   due 2026-12-30 tags [testing];
+    add task "Record demo"     priority medium due 2027-01-04;
+    add task "Submit report"   priority urgent due 2027-01-06;
+}
+project "Home" {
+    add task "Buy groceries"   priority low    due 2026-12-29 tags [errand];
+    add task "Pay internet"    priority urgent due 2026-12-26 tags [bills];
+    add task "Plan next term"  priority medium due 2027-01-15;
+}
+add task "Read Clean Code" priority low;
+
+depend "Build AST"      on "Write grammar";
+depend "Error messages" on "Write grammar";
+depend "Write tests"    on "Build AST";
+depend "Record demo"    on "Write tests";
+depend "Submit report"  on "Record demo";
+
+complete "Write grammar";
+complete "Build AST";
+
+print "Open tasks: " + count(not done);
+print "Overdue: " + count(overdue);

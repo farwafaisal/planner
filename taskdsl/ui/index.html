@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskScript Planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <button class="round" id="reset" title="Reload the sample plan" aria-label="Reload the sample plan">↺</button>
+    <div class="folder"><h1>Planner</h1></div>
+    <nav class="tabs">
+      <button class="tab on" data-view="timeline">◎ Timeline</button>
+      <button class="tab" data-view="board">▦ Board</button>
+      <button class="tab" data-view="output">≡ Output</button>
+      <button class="tab" data-view="tree">⌥ Syntax tree</button>
+      <button class="tab dark" id="openScript">⌘ Script</button>
+    </nav>
+  </header>
+
+  <main class="sheet">
+    <section class="summary">
+      <div class="profile">
+        <div class="ring" id="ring"><span id="percent">0%</span></div>
+        <div><small id="todayLabel"></small><strong>TaskScript<br>workspace</strong></div>
+      </div>
+      <div class="facts">
+        <div class="stats">
+          <div class="stat wide"><small>Next up</small><b id="next">-</b></div>
+          <div class="stat"><small>Tasks</small><b id="total">0</b></div>
+          <div class="stat"><small>Done</small><b id="done">0</b></div>
+          <div class="stat"><small>Overdue</small><b id="overdue">0</b></div>
+          <div class="stat"><small>Blocked</small><b id="blocked">0</b></div>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
+
+    <div class="alert" id="alert" hidden><pre id="alertText"></pre></div>
+
+    <section class="view" id="timeline"></section>
+    <section class="view" id="board" hidden></section>
+    <section class="view" id="output" hidden><pre class="paper" id="outputText"></pre></section>
+    <section class="view" id="tree" hidden><pre class="paper" id="treeText"></pre></section>
+  </main>
+
+  <footer class="scrubber" id="scrubber"></footer>
+
+  <aside class="drawer" id="drawer" aria-label="Script editor">
+    <div class="drawer-head">
+      <h2>Script</h2>
+      <label>Today <input type="date" id="today"></label>
+      <button class="round" id="closeScript" aria-label="Close the editor">✕</button>
+    </div>
+    <textarea id="source" spellcheck="false" aria-label="TaskScript source"></textarea>
+    <pre class="drawer-error" id="drawerError" hidden></pre>
+    <button class="run" id="run">Run script <kbd>Ctrl + Enter</kbd></button>
+  </aside>
+
+  <dialog id="addDialog">
+    <form method="dialog" id="addForm">
+      <h2>New task</h2>
+      <label>Title <input name="title" required maxlength="200" pattern=".*\S.*"></label>
+      <label>Priority
+        <select name="priority"><option>low</option><option selected>medium</option><option>high</option><option>urgent</option></select>
+      </label>
+      <label>Due date <input type="date" name="due"></label>
+      <div class="actions">
+        <button type="button" class="tab" id="cancelAdd">Cancel</button>
+        <button class="tab dark">Add task</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

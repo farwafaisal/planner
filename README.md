@@ -29,6 +29,20 @@ Commands: `run`, `check` (syntax only), `ast` (print the tree).
 Exit codes: 0 success, 1 script error, 2 file or usage error.
 The generated parser is committed, so Java is **not** needed to run or test.
 
+## Web interface
+
+```
+python -m taskdsl.web
+```
+
+Then open http://127.0.0.1:8765. It shows a timeline and a priority board,
+filters, the script editor, printed output and the syntax tree. Every button
+adds a TaskScript statement to the script, so the same parser and task rules
+apply. The server listens on this computer only and needs no extra packages.
+The layout is inspired by a medical dashboard concept by Ron Design.
+
+![Timeline](docs/screenshots/6_web_timeline.png)
+
 ## Regenerate the parser (only after editing the grammar; needs Java)
 
 ```
@@ -44,6 +58,7 @@ java -jar antlr-4.13.2-complete.jar -Dlanguage=Python3 -visitor -no-listener -o 
 | `taskdsl/parsing.py` | syntax errors and input limits |
 | `taskdsl/ast_nodes.py`, `ast_builder.py` | AST and validation |
 | `taskdsl/interpreter.py`, `store.py` | evaluation and task rules |
+| `taskdsl/web.py`, `taskdsl/ui/` | local web interface |
 | `tests/` | unit tests (valid, invalid, rules, limits, CLI) |
 | `docs/SPECIFICATION.md` | language, preconditions, postconditions, invariants |
 | `docs/screenshots/` | sample runs |
